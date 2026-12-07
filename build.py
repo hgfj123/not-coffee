@@ -58,7 +58,7 @@ def caffeine_text():
 # Every hidden spot, so the build can remind us what's still missing.
 CONDITIONS = {
     "caffeine": (bool(CAFFEINE), "Caffeine per can (homepage label card, flavor pages, FAQ)"),
-    "ingredients": (bool(fact("ingredients")), "Ingredient statement (flavor pages, Label tab)"),
+    "ingredients": (all(f.get("ingredients") for f in FLAVORS), "Ingredient statement (flavor pages, Label tab)"),
     "shipping": (any(fact("shipping." + k) for k in ["delivery", "free_shipping", "returns"]),
                  "Shipping details (flavor pages Shipping tab, FAQ 'Do you ship?')"),
     "shelf_life": (bool(fact("shelf_life")), "Shelf life (FAQ 'How long does it keep?')"),
@@ -194,9 +194,9 @@ def spec_rows(rows):
 
 
 def label_rows(caffeine):
-    rows = [("Serving size", "11 fl oz (325 mL)"), ("Calories", "0"), ("Total fat", "0g"),
-            ("Sodium", "20mg"), ("Total carbohydrate", "0g"), ("Total sugars", "0g"),
-            ("Protein", "0g"), ("Potassium", "40mg")]
+    rows = [("Serving size", "11 fl oz (330 mL)"), ("Calories", "0"), ("Total fat", "0g"),
+            ("Sodium", "0mg"), ("Total carbohydrate", "0g"), ("Total sugars", "0g"),
+            ("Protein", "0g"), ("Potassium", "0mg")]
     if caffeine:
         rows.append(("Caffeine", caffeine))
     return spec_rows(rows)
@@ -233,7 +233,7 @@ def product_page(item):
         "pack": esc(item["packLabel"]), "price": price_text(item["price"]),
         "price_cls": "" if isinstance(item["price"], (int, float)) else " tbc",
         "tea_rows": spec_rows(tea_rows), "label_rows": label_rows(caffeine), "ship_rows": SHIP_ROWS,
-        "ag": ag, "fact_ingredients": esc(fact("ingredients")), "other_tiles": "".join(flavor_tile(f) for f in FLAVORS if f["slug"] != slug),
+        "ag": ag, "ingredients_line": (f'      <p class="body" style="margin-top:14px">Ingredients: {esc(item["ingredients"])}</p>\n' if item.get("ingredients") else ""), "other_tiles": "".join(flavor_tile(f) for f in FLAVORS if f["slug"] != slug),
     }
     tpl = apply_conditions(tpl)
     for k, v in rep.items():
