@@ -21,7 +21,9 @@ DIST = ROOT / "dist"
 
 CONFIG = {
     "site_url": "https://www.notnotcoffee.com",   # final domain
-    "email": "hello@notcoffee.com",
+    "email": "hello@notcffee.com",            # general: footer, FAQ, legal pages, signup
+    "email_wholesale": "wholesale@notcffee.com",  # Work with Us: stores, hotels, distributors
+    "email_press": "press@notcffee.com",          # Work with Us: press and creators
     "instagram": "https://www.instagram.com/notcffee/",
     "tiktok": "https://www.tiktok.com/@notcffee",
     "year": "2026",
